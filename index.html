@@ -1,0 +1,644 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>AegisCare | Premium Healthcare Super-App</title>
+  <!-- Google Fonts: Plus Jakarta Sans for high-end modern typography -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+  <!-- Link CSS -->
+  <link rel="stylesheet" href="/index.css">
+</head>
+<body>
+
+  <!-- Premium Device Mockup Wrapper (renders as smartphone on desktop, collapses on mobile) -->
+  <div class="device-mockup">
+    <div class="device-notch"></div>
+    <div class="device-screen">
+      
+      <!-- Mock Device Status Bar -->
+      <div class="status-bar">
+        <span class="status-time" id="status-time">09:41</span>
+        <div class="status-indicators">
+          <!-- Signal Icon -->
+          <svg class="status-icon" viewBox="0 0 24 24" width="16" height="16">
+            <path fill="currentColor" d="M12 3c-4.97 0-9 4.03-9 9 0 2.12.74 4.07 1.97 5.61L4.35 19.4c-.39.39-.39 1.02 0 1.41.39.39 1.02.39 1.41 0l1.79-1.79C9.09 19.74 10.5 20 12 20c4.97 0 9-4.03 9-9s-4.03-9-9-9zm0 15c-3.31 0-6-2.69-6-6s2.69-6 6-6 6 2.69 6 6-2.69 6-6 6z"/>
+            <circle fill="currentColor" cx="12" cy="12" r="3"/>
+          </svg>
+          <!-- Wifi Icon -->
+          <svg class="status-icon" viewBox="0 0 24 24" width="16" height="16">
+            <path fill="currentColor" d="M12 21.05c-.35 0-.68-.13-.94-.38l-9.06-9.05a1.35 1.35 0 0 1 0-1.9c1.07-1.07 2.3-1.89 3.65-2.45a12.87 12.87 0 0 1 12.7 0c1.35.56 2.58 1.38 3.65 2.45a1.35 1.35 0 0 1 0 1.9l-9.06 9.05c-.26.25-.59.38-.94.38z"/>
+          </svg>
+          <!-- Battery Icon -->
+          <svg class="status-icon" viewBox="0 0 24 24" width="18" height="18">
+            <path fill="currentColor" d="M16 9H3a2 2 0 0 0-2 2v2a2 2 0 0 0 2 2h13a2 2 0 0 0 2-2v-2a2 2 0 0 0-2-2zM15 13H4v-2h11v2zm4-3a1 1 0 0 1 1 1v2a1 1 0 0 1-1 1v-4z"/>
+          </svg>
+        </div>
+      </div>
+
+      <!-- App Container -->
+      <div class="app-container">
+        
+        <!-- DASHBOARD VIEW -->
+        <div class="view active-view" id="view-dashboard">
+          
+          <!-- Top Bar -->
+          <header class="app-header">
+            <div class="header-left">
+              <span class="greeting-sub">Good Morning,</span>
+              <h1 class="greeting-main" id="user-greeting">Guest</h1>
+              <div class="location-pill">
+                <svg viewBox="0 0 24 24" width="12" height="12" fill="currentColor">
+                  <path d="M12 2C8.13 2 5 5.13 5 9c0 5.25 7 13 7 13s7-7.75 7-13c0-3.87-3.13-7-7-7zm0 9.5c-1.38 0-2.5-1.12-2.5-2.5s1.12-2.5 2.5-2.5 2.5 1.12 2.5 2.5-1.12 2.5-2.5 2.5z"/>
+                </svg>
+                <span class="location-text">Bole, Addis Ababa</span>
+              </div>
+            </div>
+            <div class="header-right">
+              <div class="notification-bell">
+                <svg viewBox="0 0 24 24" width="20" height="20" fill="currentColor">
+                  <path d="M12 22c1.1 0 2-.9 2-2h-4c0 1.1.89 2 2 2zm6-6v-5c0-3.07-1.64-5.64-4.5-6.32V4c0-.83-.67-1.5-1.5-1.5s-1.5.67-1.5 1.5v.68C7.63 5.36 6 7.92 6 11v5l-2 2v1h16v-1l-2-2z"/>
+                </svg>
+                <span class="notification-badge"></span>
+              </div>
+              <div class="user-avatar" id="btn-profile-menu">G</div>
+            </div>
+          </header>
+
+          <!-- Search Input Section -->
+          <div class="search-section">
+            <div class="search-bar-wrapper">
+              <svg class="search-icon" viewBox="0 0 24 24" width="18" height="18" fill="currentColor">
+                <path d="M15.5 14h-.79l-.28-.27C15.41 12.59 16 11.11 16 9.5 16 5.91 13.09 3 9.5 3S3 5.91 3 9.5 5.91 16 9.5 16c1.61 0 3.09-.59 4.23-1.57l.27.28v.79l5 4.99L20.49 19l-4.99-5zm-6 0C7.01 14 5 11.99 5 9.5S7.01 5 9.5 5 14 7.01 14 9.5 11.99 14 9.5 14z"/>
+              </svg>
+              <input type="text" id="global-search" placeholder="Search hospitals, doctors, or medications..." autocomplete="off">
+              <button class="search-filter-btn" id="btn-search-filter">
+                <svg viewBox="0 0 24 24" width="16" height="16" fill="currentColor">
+                  <path d="M3 17v2h6v-2H3zM3 5v2h10V5H3zm10 16v-2h8v-2h-8v-2h-2v6h2zM7 9v2H3v2h4v2h2V9H7zm14 4v-2H11v2h10zm-6-4h2V7h4V5h-4V3h-2v6z"/>
+                </svg>
+              </button>
+            </div>
+            <!-- Live Search Suggestions Container -->
+            <div class="search-suggestions hidden" id="search-suggestions"></div>
+          </div>
+
+          <!-- Quick Stats Row (Premium Polish) -->
+          <div class="quick-stats-row">
+            <div class="stat-pill emergency" id="btn-emergency">
+              <span class="pulse-dot-red"></span>
+              <span class="stat-label">24/7 Dispatch</span>
+            </div>
+            <div class="stat-pill info">
+              <span class="bullet-dot-blue"></span>
+              <span class="stat-label">Fast delivery in Bole</span>
+            </div>
+          </div>
+
+          <!-- Core Grid (2x2) -->
+          <main class="core-grid">
+            
+            <!-- 1. Find Hospital & Book -->
+            <button class="grid-card ripple" id="card-hospital">
+              <div class="card-glow"></div>
+              <div class="card-icon-container bg-emerald">
+                <svg viewBox="0 0 24 24" width="24" height="24" fill="currentColor">
+                  <path d="M19 3H5c-1.1 0-1.99.9-1.99 2L3 19c0 1.1.9 2 2 2h14c1.1 0 2-.9 2-2V5c0-1.1-.9-2-2-2zm-1 11h-4v4h-4v-4H6v-4h4V6h4v4h4v4z"/>
+                </svg>
+              </div>
+              <div class="card-content">
+                <h3 class="card-title">Find Hospital & Book</h3>
+                <p class="card-desc">Addis Ababa clinics & direct appointments</p>
+              </div>
+              <div class="card-arrow">
+                <svg viewBox="0 0 24 24" width="16" height="16" fill="currentColor">
+                  <path d="M8.59 16.59L13.17 12 8.59 7.41 10 6l6 6-6 6-1.41-1.41z"/>
+                </svg>
+              </div>
+            </button>
+
+            <!-- 2. Specialist Consultations -->
+            <button class="grid-card ripple" id="card-specialist">
+              <div class="card-glow"></div>
+              <div class="card-icon-container bg-cyan">
+                <svg viewBox="0 0 24 24" width="24" height="24" fill="currentColor">
+                  <path d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm1 17h-2v-2h2v2zm2.07-7.75l-.9.92C13.45 12.9 13 13.5 13 15h-2v-.5c0-1.1.45-2.1 1.17-2.83l1.24-1.26c.37-.36.59-.86.59-1.41 0-1.1-.9-2-2-2s-2 .9-2 2H7c0-2.76 2.24-5 5-5s5 2.24 5 5c0 1.04-.42 1.99-1.07 2.75z"/>
+                </svg>
+              </div>
+              <div class="card-content">
+                <h3 class="card-title">Specialist Consults</h3>
+                <p class="card-desc">Video or in-person with certified doctors</p>
+              </div>
+              <div class="card-arrow">
+                <svg viewBox="0 0 24 24" width="16" height="16" fill="currentColor">
+                  <path d="M8.59 16.59L13.17 12 8.59 7.41 10 6l6 6-6 6-1.41-1.41z"/>
+                </svg>
+              </div>
+            </button>
+
+            <!-- 3. Order Pharmacy & Delivery -->
+            <button class="grid-card ripple" id="card-pharmacy">
+              <div class="card-glow"></div>
+              <div class="card-icon-container bg-blue">
+                <svg viewBox="0 0 24 24" width="24" height="24" fill="currentColor">
+                  <path d="M6 3h12v2H6zm0 14h12v2H6zm0-7h12v2H6zm4-5h4v2h-4zm0 10h4v2h-4zM4.5 5.5A1.5 1.5 0 0 1 6 4h12a1.5 1.5 0 0 1 1.5 1.5v13a1.5 1.5 0 0 1-1.5 1.5H6a1.5 1.5 0 0 1-1.5-1.5v-13z"/>
+                </svg>
+              </div>
+              <div class="card-content">
+                <h3 class="card-title">Order Pharmacy</h3>
+                <p class="card-desc">Upload prescription or shop medications</p>
+              </div>
+              <div class="card-arrow">
+                <svg viewBox="0 0 24 24" width="16" height="16" fill="currentColor">
+                  <path d="M8.59 16.59L13.17 12 8.59 7.41 10 6l6 6-6 6-1.41-1.41z"/>
+                </svg>
+              </div>
+            </button>
+
+            <!-- 4. Diagnostics & Home Labs -->
+            <button class="grid-card ripple" id="card-labs">
+              <div class="card-glow"></div>
+              <div class="card-icon-container bg-indigo">
+                <svg viewBox="0 0 24 24" width="24" height="24" fill="currentColor">
+                  <path d="M19 3H5c-1.1 0-2 .9-2 2v14c0 1.1.9 2 2 2h14c1.1 0 2-.9 2-2V5c0-1.1-.9-2-2-2zm-2 10H7v-2h10v2z"/>
+                </svg>
+              </div>
+              <div class="card-content">
+                <h3 class="card-title">Diagnostics & Labs</h3>
+                <p class="card-desc">Schedule blood tests & home lab sampling</p>
+              </div>
+              <div class="card-arrow">
+                <svg viewBox="0 0 24 24" width="16" height="16" fill="currentColor">
+                  <path d="M8.59 16.59L13.17 12 8.59 7.41 10 6l6 6-6 6-1.41-1.41z"/>
+                </svg>
+              </div>
+            </button>
+          </main>
+
+          <!-- Banner Section -->
+          <div class="banner-wrapper ripple" id="card-eldercare">
+            <div class="banner-glow"></div>
+            <div class="banner-content">
+              <span class="banner-tag">PREMIUM CARE</span>
+              <h2 class="banner-title">Home & Elder Care Packages</h2>
+              <p class="banner-desc">Dedicated nurse visits, biometric tracking, & medicine refills tailored for your parents in Addis Ababa.</p>
+              <div class="banner-footer">
+                <span class="banner-cta">Explore Packages</span>
+                <svg viewBox="0 0 24 24" width="16" height="16" fill="currentColor">
+                  <path d="M5 13h11.86l-5.43 5.43 1.42 1.42L21.14 12l-8.29-8.29-1.42 1.42L16.86 11H5v2z"/>
+                </svg>
+              </div>
+            </div>
+            <div class="banner-badge">
+              <svg viewBox="0 0 24 24" width="36" height="36" fill="currentColor">
+                <path d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm1 15h-2v-6h2v6zm0-8h-2V7h2v2z"/>
+              </svg>
+            </div>
+          </div>
+
+          <!-- Secondary Promotion Carousel -->
+          <div class="promo-carousel">
+            <h4 class="carousel-header">Vitals & Health Insights</h4>
+            <div class="carousel-container">
+              <div class="carousel-item">
+                <div class="carousel-item-header">
+                  <span class="carousel-item-title">Smart Vital Link</span>
+                  <span class="carousel-item-value green">Active</span>
+                </div>
+                <p class="carousel-item-body">Connecting wearable devices for real-time monitoring.</p>
+              </div>
+              <div class="carousel-item">
+                <div class="carousel-item-header">
+                  <span class="carousel-item-title">Ambulance SOS</span>
+                  <span class="carousel-item-value red">Ready</span>
+                </div>
+                <p class="carousel-item-body">One-touch dispatch response for all Bole districts.</p>
+              </div>
+            </div>
+          </div>
+
+        </div>
+
+        <!-- 1. HOSPITAL VIEW -->
+        <div class="view" id="view-hospital">
+          <div class="view-header">
+            <button class="back-btn" id="btn-back-hospital">
+              <svg viewBox="0 0 24 24" width="24" height="24" fill="currentColor">
+                <path d="M20 11H7.83l5.59-5.59L12 4l-8 8 8 8 1.41-1.41L7.83 13H20v-2z"/>
+              </svg>
+            </button>
+            <h2 class="view-title">Find Hospital & Book</h2>
+          </div>
+          <div class="view-content">
+            <p class="view-subtitle">Select a verified hospital in Addis Ababa for general checkups or specialized operations.</p>
+            
+            <div class="hospital-list">
+              <!-- Hospital Item 1 -->
+              <div class="hospital-card" data-hospital="Landmark General Hospital">
+                <div class="hospital-img-placeholder font-premium">Landmark</div>
+                <div class="hospital-info">
+                  <div class="hospital-name-row">
+                    <h4 class="hospital-name">Landmark General Hospital</h4>
+                    <span class="rating">★ 4.8</span>
+                  </div>
+                  <p class="hospital-loc">Bole Road, Addis Ababa</p>
+                  <p class="hospital-specialty">Emergency, Surgery, Diagnostics</p>
+                  <button class="book-now-btn">Book Appointment</button>
+                </div>
+              </div>
+              <!-- Hospital Item 2 -->
+              <div class="hospital-card" data-hospital="Hayat Hospital">
+                <div class="hospital-img-placeholder font-premium-cyan">Hayat</div>
+                <div class="hospital-info">
+                  <div class="hospital-name-row">
+                    <h4 class="hospital-name">Hayat Hospital</h4>
+                    <span class="rating">★ 4.7</span>
+                  </div>
+                  <p class="hospital-loc">Bole Medhanialem, Addis Ababa</p>
+                  <p class="hospital-specialty">Pediatrics, Cardiology, ICU</p>
+                  <button class="book-now-btn">Book Appointment</button>
+                </div>
+              </div>
+              <!-- Hospital Item 3 -->
+              <div class="hospital-card" data-hospital="Bethel Teaching Hospital">
+                <div class="hospital-img-placeholder font-premium-blue">Bethel</div>
+                <div class="hospital-info">
+                  <div class="hospital-name-row">
+                    <h4 class="hospital-name">Bethel Teaching Hospital</h4>
+                    <span class="rating">★ 4.6</span>
+                  </div>
+                  <p class="hospital-loc">Kolfe Keranio, Addis Ababa</p>
+                  <p class="hospital-specialty">Nephrology, Urology, Internal Med</p>
+                  <button class="book-now-btn">Book Appointment</button>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- 2. SPECIALIST VIEW -->
+        <div class="view" id="view-specialist">
+          <div class="view-header">
+            <button class="back-btn" id="btn-back-specialist">
+              <svg viewBox="0 0 24 24" width="24" height="24" fill="currentColor">
+                <path d="M20 11H7.83l5.59-5.59L12 4l-8 8 8 8 1.41-1.41L7.83 13H20v-2z"/>
+              </svg>
+            </button>
+            <h2 class="view-title">Specialist Consults</h2>
+          </div>
+          <div class="view-content">
+            <div class="specialty-selector">
+              <button class="specialty-pill active" data-specialty="All">All</button>
+              <button class="specialty-pill" data-specialty="Cardiology">Cardiology</button>
+              <button class="specialty-pill" data-specialty="Pediatrics">Pediatrics</button>
+              <button class="specialty-pill" data-specialty="Dermatology">Dermatology</button>
+            </div>
+
+            <div class="doctors-list" id="doctors-list-container">
+              <!-- Doctors loaded via JS -->
+            </div>
+          </div>
+        </div>
+
+        <!-- 3. PHARMACY VIEW -->
+        <div class="view" id="view-pharmacy">
+          <div class="view-header">
+            <button class="back-btn" id="btn-back-pharmacy">
+              <svg viewBox="0 0 24 24" width="24" height="24" fill="currentColor">
+                <path d="M20 11H7.83l5.59-5.59L12 4l-8 8 8 8 1.41-1.41L7.83 13H20v-2z"/>
+              </svg>
+            </button>
+            <h2 class="view-title">Aegis Pharmacy</h2>
+            <div class="cart-icon-wrapper" id="btn-view-cart">
+              <svg viewBox="0 0 24 24" width="24" height="24" fill="currentColor">
+                <path d="M7 18c-1.1 0-1.99.9-1.99 2S5.9 22 7 22s2-.9 2-2-.9-2-2-2zM1 2v2h2l3.6 7.59-1.35 2.45c-.16.28-.25.61-.25.96 0 1.1.9 2 2 2h12v-2H7.42c-.14 0-.25-.11-.25-.25l.03-.12.9-1.63h7.45c.75 0 1.41-.41 1.75-1.03l3.58-6.49c.08-.14.12-.31.12-.48 0-.55-.45-1-1-1H5.21l-.94-2H1zm16 16c-1.1 0-1.99.9-1.99 2s.89 2 1.99 2 2-.9 2-2-.9-2-2-2z"/>
+              </svg>
+              <span class="cart-badge" id="cart-badge-count">0</span>
+            </div>
+          </div>
+          <div class="view-content">
+            <!-- Prescription Upload Banner -->
+            <div class="prescription-upload-box">
+              <div class="upload-text-side">
+                <h4>Have a prescription?</h4>
+                <p>Upload details and we'll deliver medications to your door in Bole within 2 hours.</p>
+              </div>
+              <button class="upload-btn" id="btn-upload-prescription">
+                <svg viewBox="0 0 24 24" width="20" height="20" fill="currentColor">
+                  <path d="M9 16h6v-6h4l-7-7-7 7h4zm-4 2h14v2H5z"/>
+                </svg>
+                Upload
+              </button>
+              <input type="file" id="prescription-file-input" style="display:none" accept="image/*,.pdf">
+            </div>
+
+            <!-- Pharmacy Category Tabs -->
+            <div class="pharmacy-grid-categories">
+              <div class="pharmacy-category-card active" data-category="essentials">
+                <h5>Essentials</h5>
+              </div>
+              <div class="pharmacy-category-card" data-category="chronic">
+                <h5>Chronic Care</h5>
+              </div>
+              <div class="pharmacy-category-card" data-category="wellness">
+                <h5>Wellness</h5>
+              </div>
+            </div>
+
+            <!-- Pharmacy Products -->
+            <div class="products-list" id="pharmacy-products-container">
+              <!-- Loaded via JS -->
+            </div>
+          </div>
+        </div>
+
+        <!-- 4. DIAGNOSTICS VIEW -->
+        <div class="view" id="view-labs">
+          <div class="view-header">
+            <button class="back-btn" id="btn-back-labs">
+              <svg viewBox="0 0 24 24" width="24" height="24" fill="currentColor">
+                <path d="M20 11H7.83l5.59-5.59L12 4l-8 8 8 8 1.41-1.41L7.83 13H20v-2z"/>
+              </svg>
+            </button>
+            <h2 class="view-title">Diagnostics & Home Labs</h2>
+          </div>
+          <div class="view-content">
+            <p class="view-subtitle">Select a diagnostic test. Our certified phlebotomists will visit your home in Bole or surrounding areas for sample collection.</p>
+            
+            <div class="labs-list">
+              <!-- Lab Package 1 -->
+              <div class="lab-package-card" data-package="Comprehensive Health Checkup">
+                <div class="lab-pack-badge">Popular</div>
+                <h4 class="lab-pack-title">Comprehensive Health Profile</h4>
+                <p class="lab-pack-desc">Includes 45 parameters: Liver function, Renal function, Blood Sugar, Cholesterol, Complete Blood Count.</p>
+                <div class="lab-pack-details">
+                  <span class="lab-duration">⏱ Results: 24 hrs</span>
+                  <span class="lab-price">3,200 ETB</span>
+                </div>
+                <button class="book-lab-btn">Schedule Home Visit</button>
+              </div>
+
+              <!-- Lab Package 2 -->
+              <div class="lab-package-card" data-package="Diabetes Screening">
+                <h4 class="lab-pack-title">Diabetes Screening Panel</h4>
+                <p class="lab-pack-desc">Includes HbA1c, Fasting Blood Glucose, Urine Microalbumin.</p>
+                <div class="lab-pack-details">
+                  <span class="lab-duration">⏱ Results: 12 hrs</span>
+                  <span class="lab-price">1,800 ETB</span>
+                </div>
+                <button class="book-lab-btn">Schedule Home Visit</button>
+              </div>
+
+              <!-- Lab Package 3 -->
+              <div class="lab-package-card" data-package="Cardiac Risk Assessment">
+                <h4 class="lab-pack-title">Cardiac Wellness & Lipid Panel</h4>
+                <p class="lab-pack-desc">Includes Lipid Profile, hs-CRP, Apolipoproteins, Electrocardiogram (ECG) home setup.</p>
+                <div class="lab-pack-details">
+                  <span class="lab-duration">⏱ Results: 24 hrs</span>
+                  <span class="lab-price">4,500 ETB</span>
+                </div>
+                <button class="book-lab-btn">Schedule Home Visit</button>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- 5. ELDER CARE VIEW -->
+        <div class="view" id="view-eldercare">
+          <div class="view-header">
+            <button class="back-btn" id="btn-back-eldercare">
+              <svg viewBox="0 0 24 24" width="24" height="24" fill="currentColor">
+                <path d="M20 11H7.83l5.59-5.59L12 4l-8 8 8 8 1.41-1.41L7.83 13H20v-2z"/>
+              </svg>
+            </button>
+            <h2 class="view-title">Elder Care Packages</h2>
+          </div>
+          <div class="view-content">
+            <div class="eldercare-details-hero">
+              <div class="elder-hero-glow"></div>
+              <h3>Peace of mind for your loved ones in Addis Ababa</h3>
+              <p>Specialized healthcare solutions designed specifically for senior citizens. We dispatch nurses, coordinate medicine delivery, and report biometric diagnostics to you instantly.</p>
+            </div>
+
+            <h4 class="section-heading">Available Packages</h4>
+            <div class="elder-packages-list">
+              <div class="elder-pack-item" data-package="Essential Elder Care Plan">
+                <div class="elder-pack-header">
+                  <h5>Essential Plan</h5>
+                  <span class="price-term">Monthly</span>
+                </div>
+                <p class="elder-price">6,000 ETB</p>
+                <ul class="elder-perks">
+                  <li>✓ Weekly nurse home visit (vital checks)</li>
+                  <li>✓ Monthly prescription refills coordination</li>
+                  <li>✓ Dedicated phone doctor consults</li>
+                  <li>✓ Real-time dashboard updates for family members</li>
+                </ul>
+                <button class="elder-select-btn">Subscribe to Essential</button>
+              </div>
+
+              <div class="elder-pack-item premium" data-package="Concierge Elder Care Plan">
+                <div class="elder-pack-header">
+                  <h5>Concierge Premium</h5>
+                  <span class="price-term">Monthly</span>
+                </div>
+                <p class="elder-price">12,500 ETB</p>
+                <ul class="elder-perks">
+                  <li>✓ 3x Weekly nurse visits & physiotherapy</li>
+                  <li>✓ Priority ambulance dispatch service</li>
+                  <li>✓ 24/7 Dedicated physician concierge</li>
+                  <li>✓ Free home diagnostics sampling (monthly)</li>
+                  <li>✓ Full health log dashboard</li>
+                </ul>
+                <button class="elder-select-btn">Subscribe to Concierge</button>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- 6. BOOKING FORM MODAL OVERLAY -->
+        <div class="modal-overlay hidden" id="booking-modal">
+          <div class="modal-card">
+            <div class="modal-header">
+              <h4 id="booking-modal-title">Book Service</h4>
+              <button class="close-modal-btn" id="btn-close-booking">✕</button>
+            </div>
+            <div class="modal-body">
+              <form id="booking-details-form">
+                <div class="form-group">
+                  <label for="booking-target">Selected Provider/Package</label>
+                  <input type="text" id="booking-target" readonly>
+                </div>
+                <div class="form-group">
+                  <label for="booking-name">Patient Name</label>
+                  <input type="text" id="booking-name" placeholder="Enter patient name" required>
+                </div>
+                <div class="form-group">
+                  <label for="booking-phone">Phone Number (Ethiopian format)</label>
+                  <input type="tel" id="booking-phone" placeholder="+251-9..." value="+251 " required>
+                </div>
+                <div class="form-group-row">
+                  <div class="form-group">
+                    <label for="booking-date">Date</label>
+                    <input type="date" id="booking-date" required>
+                  </div>
+                  <div class="form-group">
+                    <label for="booking-time">Preferred Time</label>
+                    <select id="booking-time" required>
+                      <option value="Morning (9 AM - 12 PM)">Morning (9 AM - 12 PM)</option>
+                      <option value="Afternoon (1 PM - 4 PM)">Afternoon (1 PM - 4 PM)</option>
+                      <option value="Evening (5 PM - 8 PM)">Evening (5 PM - 8 PM)</option>
+                    </select>
+                  </div>
+                </div>
+                <div class="form-group">
+                  <label for="booking-notes">Special Instructions (Optional)</label>
+                  <textarea id="booking-notes" placeholder="Any symptoms, specific directions in Bole, or medical requests..." rows="3"></textarea>
+                </div>
+                <button type="submit" class="submit-booking-btn">Confirm Booking</button>
+              </form>
+            </div>
+          </div>
+        </div>
+
+        <!-- 7. SUCCESS SCREEN OVERLAY -->
+        <div class="success-screen-overlay hidden" id="booking-success-screen">
+          <div class="success-container">
+            <div class="success-checkmark-wrapper">
+              <svg class="checkmark-svg" viewBox="0 0 52 52">
+                <circle class="checkmark-circle" cx="26" cy="26" r="25" fill="none"/>
+                <path class="checkmark-check" fill="none" d="M14.1 27.2l7.1 7.2 16.7-16.8"/>
+              </svg>
+            </div>
+            <h3 class="success-title">Booking Confirmed!</h3>
+            <p class="success-desc">Your medical request is registered. AegisCare health representative will call your number to finalize the visit details.</p>
+            <div class="booking-receipt" id="booking-receipt-box">
+              <!-- JS populates receipt details -->
+            </div>
+            <button class="back-to-home-btn" id="btn-success-done">Done</button>
+          </div>
+        </div>
+
+        <!-- 8. CART MODAL OVERLAY -->
+        <div class="modal-overlay hidden" id="cart-modal">
+          <div class="modal-card">
+            <div class="modal-header">
+              <h4>Your Pharmacy Cart</h4>
+              <button class="close-modal-btn" id="btn-close-cart">✕</button>
+            </div>
+            <div class="modal-body">
+              <div class="cart-items-list" id="cart-items-container">
+                <!-- Loaded via JS -->
+              </div>
+              <div class="cart-summary-box">
+                <div class="summary-row">
+                  <span>Subtotal</span>
+                  <span id="cart-subtotal">0 ETB</span>
+                </div>
+                <div class="summary-row">
+                  <span>Bole Delivery Fee</span>
+                  <span class="delivery-highlight">FREE (Promo)</span>
+                </div>
+                <hr class="summary-divider">
+                <div class="summary-row total">
+                  <span>Total Est.</span>
+                  <span id="cart-total">0 ETB</span>
+                </div>
+              </div>
+              <div class="form-group" style="margin-top: 15px;">
+                <label for="cart-address">Delivery Address (Bole, Addis Ababa)</label>
+                <input type="text" id="cart-address" placeholder="e.g. Near Medhanialem Church, Apt 4B" required>
+              </div>
+              <button class="checkout-btn" id="btn-checkout-pharmacy">Proceed to Delivery Order</button>
+            </div>
+          </div>
+        </div>
+
+        <!-- AI COPILOT ASSISTANT DRAWER (Sliding from bottom) -->
+        <div class="ai-chat-drawer" id="ai-chat-drawer">
+          <div class="ai-drawer-handle" id="btn-toggle-ai-chat">
+            <div class="handle-bar"></div>
+          </div>
+          <div class="ai-drawer-header">
+            <div class="ai-header-profile">
+              <div class="ai-avatar-pulse">
+                <div class="ai-avatar-inner">AI</div>
+              </div>
+              <div class="ai-title-details">
+                <h4>Aegis Copilot</h4>
+                <span class="ai-status">online & listening</span>
+              </div>
+            </div>
+            <button class="close-chat-btn" id="btn-close-ai-chat">✕</button>
+          </div>
+          <div class="ai-chat-body" id="ai-chat-messages">
+            <!-- Messages go here -->
+            <div class="chat-message bot">
+              <div class="msg-bubble">
+                Hello! I am Aegis AI, your local health copilot. I can search clinics, check medication availability in Bole pharmacies, explain diagnostic profiles, or set up home elder care subscriptions. 
+                <br><br>
+                What health questions or care arrangements can I help with today?
+              </div>
+            </div>
+          </div>
+          <!-- Quick Reply Suggestion Prompts -->
+          <div class="ai-suggestions-slider">
+            <button class="quick-reply-btn">🩺 Find Pediatrician in Bole</button>
+            <button class="quick-reply-btn">💊 Upload Asthma prescription</button>
+            <button class="quick-reply-btn">👵 Setup Home Nurse checkup</button>
+            <button class="quick-reply-btn">🩸 Explain Lipid Diagnostic results</button>
+          </div>
+          <div class="ai-chat-input-area">
+            <input type="text" id="ai-user-input" placeholder="Ask Aegis Copilot..." autocomplete="off">
+            <button class="ai-send-btn" id="btn-send-ai-message">
+              <svg viewBox="0 0 24 24" width="20" height="20" fill="currentColor">
+                <path d="M2.01 21L23 12 2.01 3 2 10l15 2-15 2z"/>
+              </svg>
+            </button>
+          </div>
+        </div>
+
+        <!-- Floating Action Button (FAB) for AI Assistant -->
+        <button class="ai-fab-pulsing" id="btn-open-ai-fab">
+          <svg viewBox="0 0 24 24" width="28" height="28" fill="currentColor">
+            <path d="M12 2c1.1 0 2 .9 2 2v2.1c3.95.49 7 3.85 7 7.9 0 .4-.03.8-.08 1.19l1.93 1.93c.1-.42.15-.86.15-1.32 0-5.18-3.95-9.45-9-9.92V4c0-1.1-.9-2-2-2zm0 18c-3.95-.49-7-3.85-7-7.9 0-.4.03-.8.08-1.19L3.15 8.98C3.05 9.4 3 9.84 3 10.3c0 5.18 3.95 9.45 9 9.92v2.08c1.1 0 2-.9 2-2v-2.1h-2zM12 8c-2.21 0-4 1.79-4 4s1.79 4 4 4 4-1.79 4-4-1.79-4-4-4zm0 6c-1.1 0-2-.9-2-2s.9-2 2-2 2 .9 2 2-.9 2-2 2z"/>
+          </svg>
+          <span class="fab-tooltip">AI Copilot</span>
+        </button>
+
+        <!-- Bottom Navigation Bar (Premium Glassmorphic) -->
+        <nav class="bottom-nav">
+          <button class="nav-item active" data-target="view-dashboard">
+            <svg viewBox="0 0 24 24" width="22" height="22" fill="currentColor">
+              <path d="M10 20v-6h4v6h5v-8h3L12 3 2 12h3v8z"/>
+            </svg>
+            <span>Home</span>
+          </button>
+          <button class="nav-item" data-target="view-hospital">
+            <svg viewBox="0 0 24 24" width="22" height="22" fill="currentColor">
+              <path d="M12 2C8.13 2 5 5.13 5 9c0 5.25 7 13 7 13s7-7.75 7-13c0-3.87-3.13-7-7-7zm0 9.5c-1.38 0-2.5-1.12-2.5-2.5s1.12-2.5 2.5-2.5 2.5 1.12 2.5 2.5-1.12 2.5-2.5 2.5z"/>
+            </svg>
+            <span>Hospitals</span>
+          </button>
+          <button class="nav-item" data-target="view-pharmacy">
+            <svg viewBox="0 0 24 24" width="22" height="22" fill="currentColor">
+              <path d="M4.5 10.5C3.67 10.5 3 11.17 3 12s.67 1.5 1.5 1.5h15c.83 0 1.5-.67 1.5-1.5s-.67-1.5-1.5-1.5h-15zM12 3C6.48 3 2 7.48 2 13s4.48 10 10 10 10-4.48 10-10S17.52 3 12 3zm0 18c-4.41 0-8-3.59-8-8s3.59-8 8-8 8 3.59 8 8-3.59 8-8 8z"/>
+            </svg>
+            <span>Meds</span>
+          </button>
+          <button class="nav-item" data-target="view-labs">
+            <svg viewBox="0 0 24 24" width="22" height="22" fill="currentColor">
+              <path d="M19 3H5c-1.1 0-2 .9-2 2v14c0 1.1.9 2 2 2h14c1.1 0 2-.9 2-2V5c0-1.1-.9-2-2-2zm-2 10H7v-2h10v2z"/>
+            </svg>
+            <span>Labs</span>
+          </button>
+        </nav>
+
+      </div>
+    </div>
+  </div>
+
+  <script type="module" src="/app.js"></script>
+</body>
+</html>

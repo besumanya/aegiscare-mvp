@@ -1,0 +1,9 @@
+# Dependencies
+node_modules/
+
+# Logs and system artifacts
+*.log
+.system_generated/
+.gemini/
+.DS_Store
+Thumbs.db
